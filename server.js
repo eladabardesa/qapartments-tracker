@@ -286,6 +286,43 @@ app.put('/api/apartments/:number', authenticateToken, async (req, res) => {
   }
 });
 
+// Rename apartment (change number)
+app.patch('/api/apartments/:oldNumber/rename', authenticateToken, async (req, res) => {
+  try {
+    const { oldNumber } = req.params;
+    const { newNumber } = req.body;
+    const username = req.user.username;
+
+    if (!newNumber || newNumber.trim() === '') {
+      return res.status(400).json({ error: 'New apartment number is required' });
+    }
+
+    // Check if old apartment exists
+    const oldApt = await pool.query('SELECT * FROM apartments WHERE number = $1', [oldNumber]);
+    if (oldApt.rows.length === 0) {
+      return res.status(404).json({ error: 'Apartment not found' });
+    }
+
+    // Check if new number already exists
+    const newApt = await pool.query('SELECT * FROM apartments WHERE number = $1', [newNumber.trim()]);
+    if (newApt.rows.length > 0) {
+      return res.status(409).json({ error: 'An apartment with this number already exists' });
+    }
+
+    // Update the apartment number
+    await pool.query(`
+      UPDATE apartments 
+      SET number = $1, last_modified = CURRENT_TIMESTAMP, last_modified_by = $2
+      WHERE number = $3
+    `, [newNumber.trim(), username, oldNumber]);
+
+    res.json({ success: true, newNumber: newNumber.trim() });
+  } catch (error) {
+    console.error('Rename apartment error:', error);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 // Delete apartment
 app.delete('/api/apartments/:number', authenticateToken, async (req, res) => {
   try {

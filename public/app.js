@@ -406,6 +406,7 @@ async function renderAdmin() {
   renderSectionList();
   renderDeviceList();
   await renderUserList();
+  renderEditApartmentsList();
 }
 
 function renderSectionList() {
@@ -589,6 +590,117 @@ async function removeUser(username) {
     } catch (error) {
       alert('Error removing user: ' + error.message);
     }
+  }
+}
+
+// Apartment Editing
+function renderEditApartmentsList() {
+  const list = document.getElementById('editApartmentsList');
+  list.innerHTML = '';
+
+  const apartments = Object.keys(apartmentData).sort((a, b) => {
+    const numA = parseInt(a) || 0;
+    const numB = parseInt(b) || 0;
+    return numA - numB;
+  });
+
+  if (apartments.length === 0) {
+    list.innerHTML = '<div style="color: #999; padding: 15px; text-align: center;">No apartments created yet</div>';
+    return;
+  }
+
+  apartments.forEach(aptNum => {
+    const aptData = apartmentData[aptNum];
+    const li = document.createElement('li');
+    li.className = 'item';
+    
+    const infoDiv = document.createElement('div');
+    infoDiv.style.flex = '1';
+    
+    const numberSpan = document.createElement('span');
+    numberSpan.textContent = `Apartment ${aptNum}`;
+    numberSpan.style.fontWeight = 'bold';
+    
+    const sectionSpan = document.createElement('div');
+    sectionSpan.textContent = aptData.section || 'No section';
+    sectionSpan.style.fontSize = '12px';
+    sectionSpan.style.color = '#666';
+    
+    infoDiv.appendChild(numberSpan);
+    infoDiv.appendChild(sectionSpan);
+    
+    const editBtn = document.createElement('button');
+    editBtn.className = 'edit-btn';
+    editBtn.textContent = 'Edit';
+    editBtn.style.backgroundColor = '#4CAF50';
+    editBtn.style.marginRight = '5px';
+    editBtn.onclick = () => editApartmentNumber(aptNum);
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.onclick = () => deleteApartmentFromAdmin(aptNum);
+    
+    li.appendChild(infoDiv);
+    li.appendChild(editBtn);
+    li.appendChild(deleteBtn);
+    list.appendChild(li);
+  });
+}
+
+async function editApartmentNumber(oldNumber) {
+  const newNumber = prompt(`Edit apartment number:\n\nCurrent: ${oldNumber}\n\nEnter new number:`, oldNumber);
+  
+  if (!newNumber || newNumber.trim() === '') {
+    return;
+  }
+
+  const trimmedNew = newNumber.trim();
+  
+  if (trimmedNew === oldNumber) {
+    alert('New number is the same as the old number');
+    return;
+  }
+
+  if (apartmentData[trimmedNew]) {
+    alert(`Apartment ${trimmedNew} already exists. Please choose a different number.`);
+    return;
+  }
+
+  try {
+    updateSyncIndicator(true);
+    
+    // Call API to rename apartment
+    await api.renameApartment(oldNumber, trimmedNew);
+    
+    // Update local data
+    apartmentData[trimmedNew] = apartmentData[oldNumber];
+    delete apartmentData[oldNumber];
+    
+    updateSyncIndicator(false);
+    renderEditApartmentsList();
+    alert(`Apartment renamed from ${oldNumber} to ${trimmedNew}`);
+  } catch (error) {
+    updateSyncIndicator(false);
+    alert('Error renaming apartment: ' + error.message);
+  }
+}
+
+async function deleteApartmentFromAdmin(aptNum) {
+  if (!confirm(`Delete apartment ${aptNum}?\n\nThis will permanently remove all data for this apartment.`)) {
+    return;
+  }
+
+  try {
+    updateSyncIndicator(true);
+    await api.deleteApartment(aptNum);
+    delete apartmentData[aptNum];
+    updateSyncIndicator(false);
+    renderEditApartmentsList();
+    alert(`Apartment ${aptNum} deleted successfully`);
+  } catch (error) {
+    updateSyncIndicator(false);
+    alert('Error deleting apartment: ' + error.message);
   }
 }
 

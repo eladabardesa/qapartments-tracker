@@ -104,4 +104,11 @@ class APIClient {
       method: 'DELETE'
     });
   }
+
+  async renameApartment(oldNumber, newNumber) {
+    return this.request(`/api/apartments/${oldNumber}/rename`, {
+      method: 'PATCH',
+      body: JSON.stringify({ newNumber })
+    });
+  }
 }
