@@ -706,61 +706,78 @@ async function deleteApartmentFromAdmin(aptNum) {
 
 // Excel Export
 function exportToExcel() {
-  if (Object.keys(apartmentData).length === 0) {
-    alert('No apartment data to export yet!');
-    return;
-  }
+  try {
+    // Check if XLSX library is loaded
+    if (typeof XLSX === 'undefined') {
+      alert('Excel library is still loading. Please wait a moment and try again.');
+      console.error('XLSX library not loaded');
+      return;
+    }
 
-  const exportData = [];
-  const sortedApartments = Object.keys(apartmentData).sort((a, b) => {
-    const numA = parseInt(a) || 0;
-    const numB = parseInt(b) || 0;
-    return numA - numB;
-  });
+    if (Object.keys(apartmentData).length === 0) {
+      alert('No apartment data to export yet!');
+      return;
+    }
 
-  sortedApartments.forEach(aptNum => {
-    const aptData = apartmentData[aptNum];
-    const row = {
-      'Apartment': aptNum,
-      'Section/Étage': aptData.section || 'Not assigned',
-      'Comments': aptData.comments || '',
-      'Last Modified By': aptData.last_modified_by || '',
-      'Last Modified': aptData.last_modified ? formatDate(aptData.last_modified) : ''
-    };
-
-    const aptDevices = aptData.devices || {};
-    devices.forEach(device => {
-      row[device] = aptDevices[device] ? 'Yes' : 'No';
+    const exportData = [];
+    const sortedApartments = Object.keys(apartmentData).sort((a, b) => {
+      const numA = parseInt(a) || 0;
+      const numB = parseInt(b) || 0;
+      return numA - numB;
     });
 
-    const installed = devices.filter(d => aptDevices[d]).length;
-    row['Total Installed'] = `${installed}/${devices.length}`;
-    row['Progress %'] = `${Math.round((installed / devices.length) * 100)}%`;
+    sortedApartments.forEach(aptNum => {
+      const aptData = apartmentData[aptNum];
+      const row = {
+        'Apartment': aptNum,
+        'Section/Étage': aptData.section || 'Not assigned',
+        'Comments': aptData.comments || '',
+        'Last Modified By': aptData.last_modified_by || '',
+        'Last Modified': aptData.last_modified ? formatDate(aptData.last_modified) : ''
+      };
 
-    exportData.push(row);
-  });
+      const aptDevices = aptData.devices || {};
+      devices.forEach(device => {
+        row[device] = aptDevices[device] ? 'Yes' : 'No';
+      });
 
-  const ws = XLSX.utils.json_to_sheet(exportData);
-  
-  const colWidths = [
-    { wch: 12 },
-    { wch: 20 },
-    { wch: 30 },
-    { wch: 15 },
-    { wch: 20 },
-    ...devices.map(() => ({ wch: 15 })),
-    { wch: 15 },
-    { wch: 12 }
-  ];
-  ws['!cols'] = colWidths;
+      const installed = devices.filter(d => aptDevices[d]).length;
+      row['Total Installed'] = `${installed}/${devices.length}`;
+      row['Progress %'] = `${Math.round((installed / devices.length) * 100)}%`;
 
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Q Apartments Devices");
+      exportData.push(row);
+    });
 
-  const date = new Date().toISOString().split('T')[0];
-  XLSX.writeFile(wb, `qapartments-devices-${date}.xlsx`);
+    console.log('Generating Excel with', exportData.length, 'apartments');
 
-  alert('Excel file downloaded successfully! 📊');
+    const ws = XLSX.utils.json_to_sheet(exportData);
+    
+    const colWidths = [
+      { wch: 12 },
+      { wch: 20 },
+      { wch: 30 },
+      { wch: 15 },
+      { wch: 20 },
+      ...devices.map(() => ({ wch: 15 })),
+      { wch: 15 },
+      { wch: 12 }
+    ];
+    ws['!cols'] = colWidths;
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Q Apartments Devices");
+
+    const date = new Date().toISOString().split('T')[0];
+    const filename = `qapartments-devices-${date}.xlsx`;
+    
+    console.log('Writing Excel file:', filename);
+    XLSX.writeFile(wb, filename);
+
+    alert('Excel file downloaded successfully! 📊');
+  } catch (error) {
+    console.error('Export error:', error);
+    alert('Error exporting to Excel: ' + error.message + '\n\nPlease check browser console for details.');
+  }
 }
 
 // Event listeners
