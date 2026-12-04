@@ -704,79 +704,75 @@ async function deleteApartmentFromAdmin(aptNum) {
   }
 }
 
-// Excel Export
+// CSV Export (opens in Excel, no external library needed)
 function exportToExcel() {
   try {
-    // Check if XLSX library is loaded
-    if (typeof XLSX === 'undefined') {
-      alert('Excel library is still loading. Please wait a moment and try again.');
-      console.error('XLSX library not loaded');
-      return;
-    }
-
     if (Object.keys(apartmentData).length === 0) {
       alert('No apartment data to export yet!');
       return;
     }
 
-    const exportData = [];
     const sortedApartments = Object.keys(apartmentData).sort((a, b) => {
       const numA = parseInt(a) || 0;
       const numB = parseInt(b) || 0;
       return numA - numB;
     });
 
+    const headers = [
+      'Apartment',
+      'Section/Etage',
+      'Comments',
+      'Last Modified By',
+      'Last Modified',
+      ...devices,
+      'Total Installed',
+      'Progress %'
+    ];
+
+    const escapeCsv = (value) => {
+      const str = String(value ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+      return str;
+    };
+
+    const rows = [headers.map(escapeCsv).join(',')];
+
     sortedApartments.forEach(aptNum => {
       const aptData = apartmentData[aptNum];
-      const row = {
-        'Apartment': aptNum,
-        'Section/Étage': aptData.section || 'Not assigned',
-        'Comments': aptData.comments || '',
-        'Last Modified By': aptData.last_modified_by || '',
-        'Last Modified': aptData.last_modified ? formatDate(aptData.last_modified) : ''
-      };
-
       const aptDevices = aptData.devices || {};
-      devices.forEach(device => {
-        row[device] = aptDevices[device] ? 'Yes' : 'No';
-      });
-
       const installed = devices.filter(d => aptDevices[d]).length;
-      row['Total Installed'] = `${installed}/${devices.length}`;
-      row['Progress %'] = `${Math.round((installed / devices.length) * 100)}%`;
-
-      exportData.push(row);
+      const row = [
+        aptNum,
+        aptData.section || 'Not assigned',
+        aptData.comments || '',
+        aptData.last_modified_by || '',
+        aptData.last_modified ? formatDate(aptData.last_modified) : '',
+        ...devices.map(device => aptDevices[device] ? 'Yes' : 'No'),
+        `${installed}/${devices.length}`,
+        `${Math.round((installed / devices.length) * 100)}%`
+      ];
+      rows.push(row.map(escapeCsv).join(','));
     });
 
-    console.log('Generating Excel with', exportData.length, 'apartments');
-
-    const ws = XLSX.utils.json_to_sheet(exportData);
-    
-    const colWidths = [
-      { wch: 12 },
-      { wch: 20 },
-      { wch: 30 },
-      { wch: 15 },
-      { wch: 20 },
-      ...devices.map(() => ({ wch: 15 })),
-      { wch: 15 },
-      { wch: 12 }
-    ];
-    ws['!cols'] = colWidths;
-
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Q Apartments Devices");
-
+    // BOM helps Excel open UTF-8 correctly
+    const csvContent = '\uFEFF' + rows.join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
     const date = new Date().toISOString().split('T')[0];
-    const filename = `qapartments-devices-${date}.xlsx`;
-    
-    console.log('Writing Excel file:', filename);
-    XLSX.writeFile(wb, filename);
+    link.href = url;
+    link.download = `qapartments-devices-${date}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
 
-    alert('Excel file downloaded successfully! 📊');
+    alert('CSV file downloaded successfully! Open it in Excel.');
   } catch (error) {
     console.error('Export error:', error);
-    alert('Error exporting to Excel: ' + error.message + '\n\nPlease check browser console for details.');
+    alert('Error exporting: ' + error.message);
   }
 }
 
