@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q Apartments - Devices Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="loading" id="loadingView">
+            <div>🔄 Loading Q Apartments Tracker...</div>
+        </div>
+
+        <!-- Login View -->
+        <div class="login-view" id="loginView" style="display: none;">
+            <div class="logo">
+                <h1>Q Apartments</h1>
+                <div class="tagline">Devices Tracker</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter your username">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            
+            <button onclick="login()" style="width: 100%;" id="loginBtn">Login</button>
+            
+            <div class="info-box" style="margin-top: 20px;">
+                💡 <strong>Note:</strong> Enter your username and password. First user creates the account automatically.
+            </div>
+        </div>
+
+        <!-- Main App View -->
+        <div class="header" id="mainHeader" style="display: none;">
+            <div class="header-top">
+                <div>
+                    <h1>Q Apartments Tracker</h1>
+                    <span class="sync-indicator" id="syncIndicator"></span>
+                </div>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <p style="color: #666; margin-bottom: 15px;">Track electrical devices - Cloud synced</p>
+            
+            <div class="input-row">
+                <select id="sectionSelect">
+                    <option value="">Select Section/Étage</option>
+                </select>
+            </div>
+
+            <div class="input-row">
+                <input type="text" id="apartmentInput" placeholder="Enter apartment number (e.g., 101)" inputmode="numeric">
+                <button onclick="goToApartment()">Go</button>
+            </div>
+
+            <div class="button-row">
+                <button class="admin-btn" onclick="showAdminView()">⚙️ Admin</button>
+                <button onclick="showApartmentsList()">📋 List</button>
+                <button class="export-btn" onclick="exportToExcel()">📊 Export</button>
+            </div>
+        </div>
+
+        <!-- Apartments List View -->
+        <div class="admin-view" id="apartmentsListView">
+            <div class="apartment-header">
+                <h2 style="color: #1a1a1a;">All Apartments</h2>
+                <button class="back-btn" onclick="showHome()">← Back</button>
+            </div>
+            <div class="apartments-list" id="apartmentsList"></div>
+        </div>
+
+        <!-- Apartment Detail View -->
+        <div class="apartment-view" id="apartmentView">
+            <div class="apartment-header">
+                <div class="apartment-info">
+                    <div class="apartment-number" id="apartmentNumber"></div>
+                    <div class="apartment-section" id="apartmentSection"></div>
+                    <div class="apartment-meta" id="apartmentMeta"></div>
+                </div>
+                <button class="back-btn" onclick="showHome()">← Back</button>
+            </div>
+
+            <div class="comments-section">
+                <label>Comments / Notes</label>
+                <textarea id="apartmentComments" placeholder="Add any notes or comments..."></textarea>
+            </div>
+
+            <ul class="device-list" id="deviceList"></ul>
+            <div class="progress" id="progressText"></div>
+            <button class="save-btn" onclick="saveApartment()" id="saveBtn">💾 Save Changes</button>
+        </div>
+
+        <!-- Admin Panel View -->
+        <div class="admin-view" id="adminView">
+            <div class="apartment-header">
+                <h2 style="color: #1a1a1a;">Admin Panel</h2>
+                <button class="back-btn" onclick="showHome()">← Back</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>📍 Manage Sections/Étages</h3>
+                <div class="input-group">
+                    <input type="text" id="newSectionInput" placeholder="e.g., Floor 1, North Wing">
+                    <button onclick="addSection()">Add</button>
+                </div>
+                <ul class="item-list" id="sectionList"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>⚡ Manage Devices</h3>
+                <div class="input-group">
+                    <input type="text" id="newDeviceInput" placeholder="Enter device name">
+                    <button onclick="addDevice()">Add</button>
+                </div>
+                <ul class="item-list" id="deviceList2"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>👥 Manage Users</h3>
+                <div class="input-group">
+                    <input type="text" id="newUsername" placeholder="Username" style="flex: 1;">
+                    <input type="password" id="newUserPassword" placeholder="Password" style="flex: 1;">
+                    <button onclick="addUser()">Add User</button>
+                </div>
+                <ul class="item-list" id="userList"></ul>
+            </div>
+
+            <div class="info-box">
+                💡 <strong>Tip:</strong> All changes sync automatically to the cloud across all devices.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr+equG0r+LE4U0kskVf0y0GPdeMfZ3jiL1+yGXP/mrrV3L0QHJsHrPYrN1OZcwNw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
