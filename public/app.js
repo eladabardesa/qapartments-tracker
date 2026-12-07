@@ -737,7 +737,7 @@ function exportToExcel() {
       return str;
     };
 
-    const rows = [headers.map(escapeCsv).join(',')];
+    const rows = [headers.map(escapeCsv).join(';')];
 
     sortedApartments.forEach(aptNum => {
       const aptData = apartmentData[aptNum];
@@ -753,11 +753,11 @@ function exportToExcel() {
         `${installed}/${devices.length}`,
         `${Math.round((installed / devices.length) * 100)}%`
       ];
-      rows.push(row.map(escapeCsv).join(','));
+      rows.push(row.map(escapeCsv).join(';'));
     });
 
     // BOM helps Excel open UTF-8 correctly
-    const csvContent = '\uFEFF' + rows.join('\r\n');
+    const csvContent = '\uFEFF' + 'sep=;\r\n' + rows.join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
