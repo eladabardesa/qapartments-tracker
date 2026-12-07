@@ -631,10 +631,17 @@ function renderEditApartmentsList() {
     
     const editBtn = document.createElement('button');
     editBtn.className = 'edit-btn';
-    editBtn.textContent = 'Edit';
+    editBtn.textContent = 'Number';
     editBtn.style.backgroundColor = '#4CAF50';
     editBtn.style.marginRight = '5px';
     editBtn.onclick = () => editApartmentNumber(aptNum);
+
+    const sectionBtn = document.createElement('button');
+    sectionBtn.className = 'edit-btn';
+    sectionBtn.textContent = 'Location';
+    sectionBtn.style.backgroundColor = '#2196F3';
+    sectionBtn.style.marginRight = '5px';
+    sectionBtn.onclick = () => editApartmentSection(aptNum);
     
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'delete-btn';
@@ -643,6 +650,7 @@ function renderEditApartmentsList() {
     
     li.appendChild(infoDiv);
     li.appendChild(editBtn);
+    li.appendChild(sectionBtn);
     li.appendChild(deleteBtn);
     list.appendChild(li);
   });
@@ -683,6 +691,45 @@ async function editApartmentNumber(oldNumber) {
   } catch (error) {
     updateSyncIndicator(false);
     alert('Error renaming apartment: ' + error.message);
+  }
+}
+
+async function editApartmentSection(aptNum) {
+  const aptData = apartmentData[aptNum];
+  if (!aptData) return;
+
+  const options = sections.length
+    ? sections.map((s, i) => `${i + 1}. ${s}`).join('\n')
+    : '(no sections defined yet - add them in Admin first)';
+
+  const current = aptData.section || '(none)';
+  const answer = prompt(
+    `Change location/section for Apt ${aptNum}\n\nCurrent: ${current}\n\nAvailable:\n${options}\n\nType the exact section name (or leave blank to clear):`,
+    aptData.section || ''
+  );
+
+  if (answer === null) return; // cancelled
+
+  const newSection = answer.trim();
+  if (newSection && sections.length && !sections.includes(newSection)) {
+    const ok = confirm(`"${newSection}" is not in the section list. Save it anyway?`);
+    if (!ok) return;
+  }
+
+  try {
+    updateSyncIndicator(true);
+    await api.saveApartment(aptNum, {
+      section: newSection,
+      devices: aptData.devices || {},
+      comments: aptData.comments || ''
+    });
+    await loadApartments();
+    updateSyncIndicator(false);
+    renderEditApartmentsList();
+    alert(`Apt ${aptNum} location set to: ${newSection || '(none)'}`);
+  } catch (error) {
+    updateSyncIndicator(false);
+    alert('Error updating location: ' + error.message);
   }
 }
 
