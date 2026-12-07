@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Q Apartments - Devices Tracker</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261207a">
 </head>
 <body>
-    <div class="container">
+    <div class="container" id="appContainer">
         <div class="loading" id="loadingView">
             <div>🔄 Loading Q Apartments Tracker...</div>
         </div>
@@ -64,8 +64,60 @@
             <div class="button-row">
                 <button class="admin-btn" onclick="showAdminView()">⚙️ Admin</button>
                 <button onclick="showApartmentsList()">📋 List</button>
+                <button class="overview-btn" onclick="showOverview()">🖥 Overview</button>
                 <button class="export-btn" onclick="exportToExcel()">📊 Export</button>
             </div>
+        </div>
+
+        <!-- PC Overview View -->
+        <div class="admin-view overview-view" id="overviewView">
+            <div class="apartment-header">
+                <div>
+                    <h2 style="color: #1a1a1a;">Office Overview</h2>
+                    <p class="overview-subtitle">Scan all apartments by location, progress, and issues</p>
+                </div>
+                <div class="overview-header-actions">
+                    <button class="export-btn" onclick="exportToExcel()">📊 Export</button>
+                    <button class="back-btn" onclick="showHome()">← Back</button>
+                </div>
+            </div>
+
+            <div class="overview-stats" id="overviewStats"></div>
+
+            <div class="overview-filters">
+                <select id="overviewLocationFilter" onchange="renderOverview()">
+                    <option value="">All locations / opgang</option>
+                </select>
+                <select id="overviewStatusFilter" onchange="renderOverview()">
+                    <option value="">All statuses</option>
+                    <option value="incomplete">Incomplete only</option>
+                    <option value="complete">Complete only</option>
+                    <option value="empty">Not started</option>
+                </select>
+                <label class="overview-check">
+                    <input type="checkbox" id="overviewCommentsOnly" onchange="renderOverview()">
+                    Has comments / issues
+                </label>
+                <input type="text" id="overviewSearch" placeholder="Search apt #…" oninput="renderOverview()">
+                <button class="refresh-btn" onclick="refreshOverview()">↻ Refresh</button>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table" id="overviewTable">
+                    <thead>
+                        <tr>
+                            <th>Apt</th>
+                            <th>Location / Opgang</th>
+                            <th>Progress</th>
+                            <th>Missing</th>
+                            <th>Flags</th>
+                            <th>Last edited</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overviewTableBody"></tbody>
+                </table>
+            </div>
+            <div class="overview-empty" id="overviewEmpty" style="display: none;">No apartments match these filters</div>
         </div>
 
         <!-- Apartments List View -->
@@ -145,9 +197,13 @@
         </div>
     </div>
 
-    <script src="vendor/xlsx.full.min.js"></script>
-    <script src="config.js"></script>
-    <script src="api.js"></script>
-    <script src="app.js"></script>
+    <script>
+      // Bump to force browsers to reload JS/CSS after deploys
+      window.CACHE_BUST = '20261207a';
+    </script>
+    <script src="vendor/xlsx.full.min.js?v=20261207a"></script>
+    <script src="config.js?v=20261207a"></script>
+    <script src="api.js?v=20261207a"></script>
+    <script src="app.js?v=20261207a"></script>
 </body>
 </html>

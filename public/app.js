@@ -198,9 +198,7 @@ async function goToApartment() {
 }
 
 function showApartment() {
-  document.getElementById('mainHeader').style.display = 'none';
-  document.getElementById('adminView').classList.remove('active');
-  document.getElementById('apartmentsListView').classList.remove('active');
+  hideAllViews();
   document.getElementById('apartmentView').classList.add('active');
 
   const aptData = apartmentData[currentApartment];
@@ -320,18 +318,253 @@ function formatDate(isoString) {
 }
 
 // Navigation
-function showHome() {
-  document.getElementById('mainHeader').style.display = 'block';
+function setWideLayout(enabled) {
+  const container = document.getElementById('appContainer');
+  if (container) {
+    container.classList.toggle('wide', !!enabled);
+  }
+}
+
+function hideAllViews() {
+  document.getElementById('mainHeader').style.display = 'none';
   document.getElementById('apartmentView').classList.remove('active');
   document.getElementById('adminView').classList.remove('active');
   document.getElementById('apartmentsListView').classList.remove('active');
+  document.getElementById('overviewView').classList.remove('active');
+  setWideLayout(false);
+}
+
+function showHome() {
+  hideAllViews();
+  document.getElementById('mainHeader').style.display = 'block';
   populateSectionSelect();
 }
 
 function showApartmentsList() {
-  document.getElementById('mainHeader').style.display = 'none';
+  hideAllViews();
   document.getElementById('apartmentsListView').classList.add('active');
   renderApartmentsList();
+}
+
+function getApartmentProgress(aptData) {
+  const aptDevices = (aptData && aptData.devices) || {};
+  const checkedCount = devices.filter(d => aptDevices[d]).length;
+  const total = devices.length || 0;
+  const missing = devices.filter(d => !aptDevices[d]);
+  const percentage = total ? Math.round((checkedCount / total) * 100) : 0;
+  let status = 'empty';
+  if (percentage === 100 && total > 0) status = 'complete';
+  else if (checkedCount > 0) status = 'partial';
+  return { checkedCount, total, missing, percentage, status };
+}
+
+function getLocationLabel(section) {
+  return section && String(section).trim() ? String(section).trim() : 'Unassigned';
+}
+
+async function showOverview() {
+  hideAllViews();
+  setWideLayout(true);
+  document.getElementById('overviewView').classList.add('active');
+  await loadApartments();
+  populateOverviewLocationFilter();
+  renderOverview();
+}
+
+async function refreshOverview() {
+  await loadApartments();
+  populateOverviewLocationFilter();
+  renderOverview();
+}
+
+function populateOverviewLocationFilter() {
+  const select = document.getElementById('overviewLocationFilter');
+  if (!select) return;
+
+  const current = select.value;
+  const locations = new Set();
+  Object.values(apartmentData).forEach(apt => {
+    locations.add(getLocationLabel(apt.section));
+  });
+  sections.forEach(s => locations.add(getLocationLabel(s)));
+
+  const sorted = Array.from(locations).sort((a, b) => {
+    if (a === 'Unassigned') return 1;
+    if (b === 'Unassigned') return -1;
+    return a.localeCompare(b, 'da');
+  });
+
+  select.innerHTML = '';
+  const allOpt = document.createElement('option');
+  allOpt.value = '';
+  allOpt.textContent = 'All locations / opgang';
+  select.appendChild(allOpt);
+
+  sorted.forEach(loc => {
+    const opt = document.createElement('option');
+    opt.value = loc;
+    opt.textContent = loc;
+    select.appendChild(opt);
+  });
+
+  if ([...select.options].some(o => o.value === current)) {
+    select.value = current;
+  }
+}
+
+function renderOverview() {
+  const tbody = document.getElementById('overviewTableBody');
+  const empty = document.getElementById('overviewEmpty');
+  const statsEl = document.getElementById('overviewStats');
+  if (!tbody || !statsEl) return;
+
+  const locationFilter = document.getElementById('overviewLocationFilter')?.value || '';
+  const statusFilter = document.getElementById('overviewStatusFilter')?.value || '';
+  const commentsOnly = document.getElementById('overviewCommentsOnly')?.checked;
+  const search = (document.getElementById('overviewSearch')?.value || '').trim().toLowerCase();
+
+  const sortedApartments = Object.keys(apartmentData).sort((a, b) => {
+    const numA = parseInt(a, 10);
+    const numB = parseInt(b, 10);
+    if (!Number.isNaN(numA) && !Number.isNaN(numB) && String(numA) === a && String(numB) === b) {
+      return numA - numB;
+    }
+    return a.localeCompare(b, 'da', { numeric: true });
+  });
+
+  let total = 0;
+  let complete = 0;
+  let incomplete = 0;
+  let withComments = 0;
+
+  sortedApartments.forEach(aptNum => {
+    const aptData = apartmentData[aptNum];
+    const progress = getApartmentProgress(aptData);
+    total += 1;
+    if (progress.status === 'complete') complete += 1;
+    else incomplete += 1;
+    if ((aptData.comments || '').trim()) withComments += 1;
+  });
+
+  statsEl.innerHTML = '';
+  const statDefs = [
+    { label: 'Apartments', value: total, cls: '' },
+    { label: 'Complete', value: complete, cls: 'complete' },
+    { label: 'Incomplete', value: incomplete, cls: 'partial' },
+    { label: 'With comments', value: withComments, cls: 'issues' }
+  ];
+  statDefs.forEach(stat => {
+    const div = document.createElement('div');
+    div.className = `overview-stat ${stat.cls}`.trim();
+    const label = document.createElement('div');
+    label.className = 'overview-stat-label';
+    label.textContent = stat.label;
+    const value = document.createElement('div');
+    value.className = 'overview-stat-value';
+    value.textContent = String(stat.value);
+    div.appendChild(label);
+    div.appendChild(value);
+    statsEl.appendChild(div);
+  });
+
+  tbody.innerHTML = '';
+  let visible = 0;
+
+  sortedApartments.forEach(aptNum => {
+    const aptData = apartmentData[aptNum];
+    const location = getLocationLabel(aptData.section);
+    const progress = getApartmentProgress(aptData);
+    const hasComments = !!(aptData.comments || '').trim();
+
+    if (locationFilter && location !== locationFilter) return;
+    if (statusFilter === 'incomplete' && progress.status === 'complete') return;
+    if (statusFilter === 'complete' && progress.status !== 'complete') return;
+    if (statusFilter === 'empty' && progress.status !== 'empty') return;
+    if (commentsOnly && !hasComments) return;
+    if (search && !String(aptNum).toLowerCase().includes(search)) return;
+
+    visible += 1;
+    const tr = document.createElement('tr');
+    tr.className = progress.status;
+    tr.onclick = () => {
+      currentApartment = aptNum;
+      showApartment();
+    };
+
+    const aptTd = document.createElement('td');
+    const aptSpan = document.createElement('div');
+    aptSpan.className = 'overview-apt';
+    aptSpan.textContent = aptNum;
+    aptTd.appendChild(aptSpan);
+
+    const locTd = document.createElement('td');
+    locTd.textContent = location;
+
+    const progTd = document.createElement('td');
+    progTd.className = 'overview-progress-cell';
+    const bar = document.createElement('div');
+    bar.className = 'overview-progress-bar';
+    const fill = document.createElement('div');
+    fill.className = `overview-progress-fill ${progress.status}`;
+    fill.style.width = `${progress.percentage}%`;
+    bar.appendChild(fill);
+    const progText = document.createElement('div');
+    progText.className = 'overview-progress-text';
+    progText.textContent = `${progress.checkedCount}/${progress.total} (${progress.percentage}%)`;
+    progTd.appendChild(bar);
+    progTd.appendChild(progText);
+
+    const missingTd = document.createElement('td');
+    const missingDiv = document.createElement('div');
+    missingDiv.className = 'missing-devices';
+    if (progress.missing.length === 0) {
+      missingDiv.textContent = '—';
+    } else if (progress.missing.length <= 3) {
+      missingDiv.textContent = progress.missing.join(', ');
+    } else {
+      missingDiv.textContent = `${progress.missing.slice(0, 3).join(', ')} +${progress.missing.length - 3}`;
+      missingDiv.title = progress.missing.join(', ');
+    }
+    missingTd.appendChild(missingDiv);
+
+    const flagsTd = document.createElement('td');
+    const flags = document.createElement('div');
+    flags.className = 'overview-flags';
+    if (hasComments) {
+      const flag = document.createElement('span');
+      flag.className = 'flag comment';
+      flag.textContent = 'Comment';
+      flag.title = aptData.comments;
+      flags.appendChild(flag);
+    }
+    if (progress.missing.length > 0) {
+      const flag = document.createElement('span');
+      flag.className = 'flag missing';
+      flag.textContent = `${progress.missing.length} missing`;
+      flags.appendChild(flag);
+    } else if (progress.total > 0) {
+      const flag = document.createElement('span');
+      flag.className = 'flag ok';
+      flag.textContent = 'Done';
+      flags.appendChild(flag);
+    }
+    flagsTd.appendChild(flags);
+
+    const editedTd = document.createElement('td');
+    editedTd.textContent = aptData.last_modified_by
+      ? `${aptData.last_modified_by} · ${formatDate(aptData.last_modified)}`
+      : '—';
+
+    tr.appendChild(aptTd);
+    tr.appendChild(locTd);
+    tr.appendChild(progTd);
+    tr.appendChild(missingTd);
+    tr.appendChild(flagsTd);
+    tr.appendChild(editedTd);
+    tbody.appendChild(tr);
+  });
+
+  empty.style.display = visible === 0 ? 'block' : 'none';
 }
 
 function renderApartmentsList() {
@@ -397,7 +630,7 @@ function renderApartmentsList() {
 
 // Admin
 function showAdminView() {
-  document.getElementById('mainHeader').style.display = 'none';
+  hideAllViews();
   document.getElementById('adminView').classList.add('active');
   renderAdmin();
 }
@@ -751,7 +984,73 @@ async function deleteApartmentFromAdmin(aptNum) {
   }
 }
 
-// Excel Export (.xlsx) - local library, proper UTF-8
+// Excel helpers - keep Danish/UTF-8 names via SheetJS
+function sortApartmentNumbers(nums) {
+  return nums.slice().sort((a, b) => {
+    const numA = parseInt(a, 10);
+    const numB = parseInt(b, 10);
+    if (!Number.isNaN(numA) && !Number.isNaN(numB) && String(numA) === a && String(numB) === b) {
+      return numA - numB;
+    }
+    return String(a).localeCompare(String(b), 'da', { numeric: true });
+  });
+}
+
+function sanitizeSheetName(name, usedNames) {
+  let base = String(name || 'Sheet')
+    .replace(/[\\/?*[\]:]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!base) base = 'Sheet';
+  if (base.length > 31) base = base.slice(0, 31).trim();
+
+  let candidate = base;
+  let i = 2;
+  while (usedNames.has(candidate.toLowerCase())) {
+    const suffix = ` (${i})`;
+    candidate = (base.slice(0, Math.max(1, 31 - suffix.length)) + suffix).trim();
+    i += 1;
+  }
+  usedNames.add(candidate.toLowerCase());
+  return candidate;
+}
+
+function buildApartmentDetailRows(aptNums) {
+  return aptNums.map(aptNum => {
+    const aptData = apartmentData[aptNum] || {};
+    const aptDevices = aptData.devices || {};
+    const progress = getApartmentProgress(aptData);
+    const row = {
+      'Lejlighed': aptNum,
+      'Lokation/Opgang': getLocationLabel(aptData.section),
+      'Kommentarer': aptData.comments || '',
+      'Manglende enheder': progress.missing.join(', '),
+      'Sidst ændret af': aptData.last_modified_by || '',
+      'Sidst ændret': aptData.last_modified ? formatDate(aptData.last_modified) : ''
+    };
+    devices.forEach(device => {
+      row[device] = aptDevices[device] ? 'Ja' : 'Nej';
+    });
+    row['Installeret'] = `${progress.checkedCount}/${progress.total}`;
+    row['Fremgang %'] = `${progress.percentage}%`;
+    row['Status'] = progress.status === 'complete'
+      ? 'Færdig'
+      : (progress.status === 'partial' ? 'Delvis' : 'Ikke startet');
+    return row;
+  });
+}
+
+function applySheetColumns(ws, rowSample) {
+  if (!rowSample) return;
+  ws['!cols'] = Object.keys(rowSample).map(key => {
+    if (key === 'Kommentarer' || key === 'Manglende enheder') return { wch: 32 };
+    if (devices.includes(key)) return { wch: 14 };
+    if (key === 'Lokation/Opgang' || key === 'Sidst ændret') return { wch: 20 };
+    return { wch: 14 };
+  });
+}
+
+// Excel Export (.xlsx) - Summary + one sheet per location/opgang
 function exportToExcel() {
   try {
     if (typeof XLSX === 'undefined') {
@@ -764,41 +1063,77 @@ function exportToExcel() {
       return;
     }
 
-    const sortedApartments = Object.keys(apartmentData).sort((a, b) => {
-      const numA = parseInt(a) || 0;
-      const numB = parseInt(b) || 0;
-      return numA - numB;
-    });
-
-    const exportData = [];
+    const sortedApartments = sortApartmentNumbers(Object.keys(apartmentData));
+    const byLocation = {};
     sortedApartments.forEach(aptNum => {
-      const aptData = apartmentData[aptNum];
-      const aptDevices = aptData.devices || {};
-      const installed = devices.filter(d => aptDevices[d]).length;
-      const row = {
-        'Apartment': aptNum,
-        'Section/Étage': aptData.section || 'Not assigned',
-        'Comments': aptData.comments || '',
-        'Last Modified By': aptData.last_modified_by || '',
-        'Last Modified': aptData.last_modified ? formatDate(aptData.last_modified) : ''
-      };
-      devices.forEach(device => {
-        row[device] = aptDevices[device] ? 'Yes' : 'No';
-      });
-      row['Total Installed'] = `${installed}/${devices.length}`;
-      row['Progress %'] = `${Math.round((installed / devices.length) * 100)}%`;
-      exportData.push(row);
+      const loc = getLocationLabel(apartmentData[aptNum].section);
+      if (!byLocation[loc]) byLocation[loc] = [];
+      byLocation[loc].push(aptNum);
     });
 
-    const ws = XLSX.utils.json_to_sheet(exportData);
-    ws['!cols'] = [
-      { wch: 12 }, { wch: 20 }, { wch: 30 }, { wch: 15 }, { wch: 20 },
-      ...devices.map(() => ({ wch: 15 })),
-      { wch: 15 }, { wch: 12 }
-    ];
+    const locationNames = Object.keys(byLocation).sort((a, b) => {
+      if (a === 'Unassigned') return 1;
+      if (b === 'Unassigned') return -1;
+      return a.localeCompare(b, 'da');
+    });
+
+    const summaryRows = locationNames.map(loc => {
+      const aptNums = byLocation[loc];
+      let completeCount = 0;
+      let withComments = 0;
+      let installed = 0;
+      let possible = 0;
+      aptNums.forEach(aptNum => {
+        const progress = getApartmentProgress(apartmentData[aptNum]);
+        if (progress.status === 'complete') completeCount += 1;
+        if ((apartmentData[aptNum].comments || '').trim()) withComments += 1;
+        installed += progress.checkedCount;
+        possible += progress.total;
+      });
+      const pct = possible ? Math.round((installed / possible) * 100) : 0;
+      return {
+        'Lokation/Opgang': loc,
+        'Lejligheder': aptNums.length,
+        'Færdige': completeCount,
+        'Ufuldstændige': aptNums.length - completeCount,
+        'Med kommentarer': withComments,
+        'Enheder installeret': `${installed}/${possible}`,
+        'Fremgang %': `${pct}%`
+      };
+    });
+
+    const totalComplete = summaryRows.reduce((s, r) => s + r['Færdige'], 0);
+    const totalIncomplete = summaryRows.reduce((s, r) => s + r['Ufuldstændige'], 0);
+    const totalComments = summaryRows.reduce((s, r) => s + r['Med kommentarer'], 0);
+    const totalInstalled = summaryRows.reduce((sum, row) => {
+      const [a, b] = String(row['Enheder installeret']).split('/').map(n => parseInt(n, 10) || 0);
+      return [sum[0] + a, sum[1] + b];
+    }, [0, 0]);
+    summaryRows.push({
+      'Lokation/Opgang': 'TOTAL',
+      'Lejligheder': sortedApartments.length,
+      'Færdige': totalComplete,
+      'Ufuldstændige': totalIncomplete,
+      'Med kommentarer': totalComments,
+      'Enheder installeret': `${totalInstalled[0]}/${totalInstalled[1]}`,
+      'Fremgang %': totalInstalled[1]
+        ? `${Math.round((totalInstalled[0] / totalInstalled[1]) * 100)}%`
+        : '0%'
+    });
 
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Q Apartments Devices');
+    const usedNames = new Set();
+
+    const summarySheet = XLSX.utils.json_to_sheet(summaryRows);
+    applySheetColumns(summarySheet, summaryRows[0]);
+    XLSX.utils.book_append_sheet(wb, summarySheet, sanitizeSheetName('Oversigt', usedNames));
+
+    locationNames.forEach(loc => {
+      const rows = buildApartmentDetailRows(byLocation[loc]);
+      const ws = XLSX.utils.json_to_sheet(rows);
+      applySheetColumns(ws, rows[0]);
+      XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(loc, usedNames));
+    });
 
     const date = new Date().toISOString().split('T')[0];
     XLSX.writeFile(wb, `qapartments-devices-${date}.xlsx`);
