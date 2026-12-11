@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q Apartments - Inventar Checklist</title>
+    <link rel="stylesheet" href="styles.css?v=20261211a">
+</head>
+<body>
+    <div class="container" id="appContainer">
+        <div class="loading" id="loadingView">
+            <div>Indlæser Q Apartments Inventar…</div>
+        </div>
+
+        <div class="login-view" id="loginView" style="display: none;">
+            <div class="logo">
+                <h1>Q Apartments</h1>
+                <div class="tagline">Inventar Checklist</div>
+            </div>
+
+            <div class="form-group">
+                <label>Brugernavn</label>
+                <input type="text" id="loginUsername" placeholder="Indtast brugernavn" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label>Adgangskode</label>
+                <input type="password" id="loginPassword" placeholder="Indtast adgangskode" autocomplete="current-password">
+            </div>
+
+            <button onclick="login()" style="width: 100%;" id="loginBtn">Log ind</button>
+
+            <div class="info-box" style="margin-top: 20px;">
+                Første bruger opretter konto automatisk. Parallel app — den elektriske Devices Tracker er uændret.
+            </div>
+        </div>
+
+        <div class="header" id="mainHeader" style="display: none;">
+            <div class="header-top">
+                <div>
+                    <h1>Inventar Checklist</h1>
+                    <span class="sync-indicator" id="syncIndicator"></span>
+                </div>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button class="logout-btn" onclick="logout()">Log ud</button>
+                </div>
+            </div>
+            <p style="color: #666; margin-bottom: 8px;">Tjek inventar pr. lejlighed — forventet antal fra skabelon</p>
+            <p class="template-note" id="templateNote"></p>
+
+            <div class="input-row">
+                <select id="sectionSelect">
+                    <option value="">Vælg lokation/opgang</option>
+                </select>
+            </div>
+
+            <div class="input-row">
+                <input type="text" id="apartmentInput" placeholder="Lejlighedsnummer (fx 1166)" inputmode="numeric">
+                <button onclick="goToApartment()">Åbn</button>
+            </div>
+
+            <div class="button-row">
+                <button class="admin-btn" onclick="showAdminView()">Admin</button>
+                <button onclick="showApartmentsList()">Liste</button>
+                <button class="overview-btn" onclick="showOverview()">Overview</button>
+                <button class="export-btn" onclick="exportToExcel()">Export</button>
+            </div>
+        </div>
+
+        <div class="admin-view overview-view" id="overviewView">
+            <div class="apartment-header">
+                <div>
+                    <h2 style="color: #1a1a1a;">Kontor Overview — Inventar</h2>
+                    <p class="overview-subtitle">Status pr. lejlighed: OK / mangler / forkert antal</p>
+                </div>
+                <div class="overview-header-actions">
+                    <button class="export-btn" onclick="exportToExcel()">Export</button>
+                    <button class="back-btn" onclick="showHome()">← Tilbage</button>
+                </div>
+            </div>
+
+            <div class="overview-stats" id="overviewStats"></div>
+
+            <div class="overview-filters">
+                <select id="overviewLocationFilter" onchange="renderOverview()">
+                    <option value="">Alle lokationer / opgang</option>
+                </select>
+                <select id="overviewStatusFilter" onchange="renderOverview()">
+                    <option value="">Alle statusser</option>
+                    <option value="incomplete">Ufuldstændige</option>
+                    <option value="complete">Færdige</option>
+                    <option value="empty">Ikke startet</option>
+                    <option value="issues">Har mangler/afvigelser</option>
+                </select>
+                <label class="overview-check">
+                    <input type="checkbox" id="overviewCommentsOnly" onchange="renderOverview()">
+                    Har kommentarer
+                </label>
+                <input type="text" id="overviewSearch" placeholder="Søg lejl. #…" oninput="renderOverview()">
+                <button class="refresh-btn" onclick="refreshOverview()">↻ Opdater</button>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table" id="overviewTable">
+                    <thead>
+                        <tr>
+                            <th>Lejl.</th>
+                            <th>Lokation / Opgang</th>
+                            <th>Fremgang</th>
+                            <th>Afvigelser</th>
+                            <th>Flags</th>
+                            <th>Sidst ændret</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overviewTableBody"></tbody>
+                </table>
+            </div>
+            <div class="overview-empty" id="overviewEmpty" style="display: none;">Ingen lejligheder matcher filtrene</div>
+        </div>
+
+        <div class="admin-view" id="apartmentsListView">
+            <div class="apartment-header">
+                <h2 style="color: #1a1a1a;">Alle lejligheder</h2>
+                <button class="back-btn" onclick="showHome()">← Tilbage</button>
+            </div>
+            <div class="apartments-list" id="apartmentsList"></div>
+        </div>
+
+        <div class="apartment-view" id="apartmentView">
+            <div class="apartment-header">
+                <div class="apartment-info">
+                    <div class="apartment-number" id="apartmentNumber"></div>
+                    <div class="apartment-section" id="apartmentSection"></div>
+                    <div class="apartment-meta" id="apartmentMeta"></div>
+                </div>
+                <button class="back-btn" onclick="showHome()">← Tilbage</button>
+            </div>
+
+            <div class="comments-section">
+                <label>Generelle kommentarer / noter</label>
+                <textarea id="apartmentComments" placeholder="Noter til lejligheden…"></textarea>
+            </div>
+
+            <div class="overview-filters" style="margin-bottom: 12px;">
+                <select id="categoryFilter" onchange="renderChecklist()">
+                    <option value="">Alle kategorier</option>
+                </select>
+                <select id="itemStatusFilter" onchange="renderChecklist()">
+                    <option value="">Alle poster</option>
+                    <option value="unchecked">Ikke tjekket</option>
+                    <option value="ok">OK</option>
+                    <option value="missing">Mangler</option>
+                    <option value="wrong_qty">Forkert antal</option>
+                </select>
+            </div>
+
+            <div id="checklistRoot"></div>
+            <div class="progress" id="progressText"></div>
+            <button class="save-btn" onclick="saveApartment()" id="saveBtn">Gem ændringer</button>
+        </div>
+
+        <div class="admin-view" id="adminView">
+            <div class="apartment-header">
+                <h2 style="color: #1a1a1a;">Admin — Inventar</h2>
+                <button class="back-btn" onclick="showHome()">← Tilbage</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Lokationer / opgange</h3>
+                <div class="input-group">
+                    <input type="text" id="newSectionInput" placeholder="fx Opgang 3">
+                    <button onclick="addSection()">Tilføj</button>
+                </div>
+                <ul class="item-list" id="sectionList"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>Katalog (inventarprodukter)</h3>
+                <p style="color:#666;font-size:14px;margin-bottom:10px;">Tilføj / fjern produkter. Forventet antal bruges i tjeklisten.</p>
+                <div class="input-group" style="flex-wrap:wrap;">
+                    <input type="text" id="newItemName" placeholder="Produktnavn" style="flex:2;">
+                    <input type="text" id="newItemCategory" placeholder="Kategori" style="flex:1;">
+                    <input type="number" id="newItemQty" placeholder="Antal" value="1" min="0" style="flex:0.6;">
+                    <input type="text" id="newItemUnit" placeholder="Enhed" value="stk/pcs" style="flex:0.8;">
+                    <button onclick="addCatalogItem()">Tilføj</button>
+                </div>
+                <div class="input-group" style="margin-top:8px;">
+                    <button onclick="resetCatalogFromTemplate()" style="background:#6c757d;">Nulstil til 2 sov-skabelon + elektrisk</button>
+                </div>
+                <ul class="item-list" id="catalogList"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>Brugere</h3>
+                <div class="input-group">
+                    <input type="text" id="newUsername" placeholder="Brugernavn" style="flex: 1;">
+                    <input type="password" id="newUserPassword" placeholder="Adgangskode" style="flex: 1;">
+                    <button onclick="addUser()">Tilføj</button>
+                </div>
+                <ul class="item-list" id="userList"></ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>Lejligheder</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Nummer = omdøb, Lokation = skift opgang</p>
+                <ul class="item-list" id="editApartmentsList"></ul>
+            </div>
+
+            <div class="info-box">
+                Inventar er en separat Railway-service. Den elektriske tracker på production forbliver urørt.
+            </div>
+        </div>
+    </div>
+
+    <script>
+      window.CACHE_BUST = '20261211a';
+    </script>
+    <script src="vendor/xlsx.full.min.js?v=20261211a"></script>
+    <script src="config.js?v=20261211a"></script>
+    <script src="api.js?v=20261211a"></script>
+    <script src="app.js?v=20261211a"></script>
+</body>
+</html>

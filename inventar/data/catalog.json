@@ -1,0 +1,1242 @@
+{
+  "templateSheet": "2 sov",
+  "templateLabel": "Følager inventar – 2 sov (alle lejligheder)",
+  "categories": [
+    "Køkken",
+    "Badeværelse",
+    "Entré",
+    "Andet",
+    "Stue",
+    "Soveværelse 1",
+    "Soveværelse 2",
+    "Elektrisk (devices)"
+  ],
+  "items": [
+    {
+      "id": "køkken__hvid-holder-utensil-container",
+      "name": "Hvid holder/utensil container",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__drikkeglas-water-glass",
+      "name": "drikkeglas/ water glass",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__dåseåbner-can-opener",
+      "name": "dåseåbner/can opener",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__glas(vin)-wine-glass",
+      "name": "glas(vin)/wine glass",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__kartoffel-skræller-potato-peeler",
+      "name": "kartoffel-skræller/potato peeler",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__krus-mugs",
+      "name": "krus/mugs",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__paletter-spatula",
+      "name": "paletter/spatula",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__piskeris-whisk",
+      "name": "piskeris/whisk",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__tallerkner(alm)-dinner-plate",
+      "name": "tallerkner(alm)/dinner plate",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__prop-trækker-oplukker-corkscrew",
+      "name": "prop-trækker/oplukker/corkscrew",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__tallerkner(dybe)-soup-plate",
+      "name": "tallerkner(dybe)/soup plate",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__saks-scissors",
+      "name": "saks/scissors",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__tallerkner(kage)-tea-plate",
+      "name": "tallerkner(kage)/tea plate",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__gryde-ske-ladle",
+      "name": "gryde-ske/ladle",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skåle-bowls",
+      "name": "skåle/bowls",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__kniv(brød)-bread-knife",
+      "name": "kniv(brød)/ bread knife",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__kniv(kød)-meat-knife",
+      "name": "kniv(kød)/meat knife",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__gaffel(alm)-table-fork",
+      "name": "gaffel(alm)/table fork",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__kniv-(frugt)-fruit-knife",
+      "name": "kniv (frugt)/fruit knife",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skeer(spise)-table-spoon",
+      "name": "skeer(spise)/table spoon",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__bord-skånere-trivets",
+      "name": "bord-skånere/trivets",
+      "category": "Køkken",
+      "expectedQty": 3,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skeer(tee)-tea-spoon",
+      "name": "skeer(tee)/tea spoon",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__dørslag-colander",
+      "name": "dørslag/colander",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__knive(alm)-dinner-knife",
+      "name": "knive(alm)/dinner knife",
+      "category": "Køkken",
+      "expectedQty": 12,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skåle(plastic)-plastic-bowls",
+      "name": "skåle(plastic)/plastic bowls",
+      "category": "Køkken",
+      "expectedQty": 3,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__opbevarings-boxe-glas-containers",
+      "name": "opbevarings-boxe/glas containers",
+      "category": "Køkken",
+      "expectedQty": 4,
+      "unit": "sæt/sets",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__lampe(væg)-lamp-wall",
+      "name": "lampe(væg)/lamp wall",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "spot",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__vandkande-dl.mål-measuring-cup",
+      "name": "vandkande/dl.mål/measuring cup",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__lampe(loft)-lamp-ceiling",
+      "name": "lampe(loft)/lamp ceiling",
+      "category": "Køkken",
+      "expectedQty": 3,
+      "unit": "3 spot",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skærebrædder-carving-board",
+      "name": "skærebrædder/carving board",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__rulle-gardin",
+      "name": "rulle gardin",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__fade(ildfast)-ovenproof-dish",
+      "name": "fade(ildfast)/ovenproof dish",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__billeder-pictures",
+      "name": "billeder/pictures",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "1 medium",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__glasskåle-glass-bowls",
+      "name": "glasskåle/glass bowls",
+      "category": "Køkken",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__ostehøvl",
+      "name": "Ostehøvl",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__ske-opøser-soup-ladle",
+      "name": "ske-opøser/soup ladle",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__brødrister-toaster",
+      "name": "brødrister/toaster",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__hvidløgspresser",
+      "name": "Hvidløgspresser",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__blender",
+      "name": "blender",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__rivejern-grater",
+      "name": "rivejern/grater",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__el-kedel-electric-kettle",
+      "name": "el-kedel/electric kettle",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__kasserolle-sauce-pan",
+      "name": "kasserolle/sauce pan",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__stempelkande-french-press",
+      "name": "stempelkande/French press",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__gryde(lille)-pot-medium",
+      "name": "gryde(lille)/pot - medium",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__micro-ovn-microwave-oven",
+      "name": "micro-ovn/microwave oven",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__gryde(alm-stor)-pot-large",
+      "name": "gryde(alm-stor)/pot - large",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__ovn-komfur-stove",
+      "name": "ovn/komfur/stove",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__stegepande-frying-pan-small",
+      "name": "stegepande/frying pan - small",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__emhætte-hood",
+      "name": "emhætte/hood",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__stegepande-frying-pan-large",
+      "name": "stegepande/frying pan - large",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__vaske-tørre-washer-dryer",
+      "name": "vaske-tørre/washer-dryer",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__sauterpande-large",
+      "name": "sauterpande large",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__opvaskebakke-stativ-dish-rack",
+      "name": "opvaskebakke/stativ/dish rack",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "sæt/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__køl-frys-fridge-freezer",
+      "name": "køl-frys/fridge-freezer",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__skraldespand-waste-bin",
+      "name": "skraldespand/waste bin",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "under sink/vask",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__opvasker-dish-washer",
+      "name": "opvasker/dish washer",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__bestikfordeler-flatware-tray",
+      "name": "bestikfordeler/flatware tray",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "køkken__magnet-skinne",
+      "name": "magnet skinne",
+      "category": "Køkken",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__bruseforhæng-shower-curtain",
+      "name": "bruseforhæng/shower curtain",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__toiletrulleholder-toiletpaper-holder",
+      "name": "toiletrulleholder/toiletpaper holder",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__wc-børste-toilet-brush",
+      "name": "wc-børste/toilet brush",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__knage-hook",
+      "name": "knage/hook",
+      "category": "Badeværelse",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__skraldespand-waste-bin",
+      "name": "skraldespand/waste bin",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__håndklædeholder-towel-rack",
+      "name": "håndklædeholder/towel rack",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__lampe-loft-lamp-ceiling",
+      "name": "lampe loft/lamp ceiling",
+      "category": "Badeværelse",
+      "expectedQty": 3,
+      "unit": "3 spots",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__forhængsstang-curtain-rod",
+      "name": "forhængsstang/curtain rod",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__vægbelysning-wall-light",
+      "name": "vægbelysning/wall light",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__brusersæt-shower",
+      "name": "brusersæt/shower",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__skab-cabinet",
+      "name": "skab/cabinet",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__spejl-mirror",
+      "name": "spejl/mirror",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__vaskemaskine-washing-machine",
+      "name": "vaskemaskine/washing machine",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__udsugning-exhaust",
+      "name": "udsugning/exhaust",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "badeværelse__tørretumbler-dryer",
+      "name": "tørretumbler/dryer",
+      "category": "Badeværelse",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__dørmåtte-doormat",
+      "name": "dørmåtte/doormat",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__billeder-pictures",
+      "name": "billeder/pictures",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__indbygningskab-built-in-cabinet",
+      "name": "Indbygningskab/built-in cabinet",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__spejl-mirror",
+      "name": "spejl/mirror",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__lampe-loft-lamp-ceiling",
+      "name": "lampe loft/lamp ceiling",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "3 spot",
+      "source": "skabelon"
+    },
+    {
+      "id": "entré__skohylde-shoe-rack",
+      "name": "skohylde/ shoe rack",
+      "category": "Entré",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__støvsuger-vacuum-cleaner",
+      "name": "støvsuger/vacuum cleaner",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__strygejern-iron",
+      "name": "strygejern/iron",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__tørre-stativ-drying-rack",
+      "name": "tørre-stativ/drying rack",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__strygebræt-ironing-board",
+      "name": "strygebræt/ironing board",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__moppesæt-mop-set",
+      "name": "moppesæt/mop set",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "sæt/set",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__elkasse-electrical-box",
+      "name": "elkasse/electrical box",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__kost-fejebakke",
+      "name": "kost / fejebakke",
+      "category": "Andet",
+      "expectedQty": 1,
+      "unit": "sæt/set",
+      "source": "skabelon"
+    },
+    {
+      "id": "andet__røgalarm-smoke-detector",
+      "name": "røgalarm/ smoke detector",
+      "category": "Andet",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__sofa-couch",
+      "name": "sofa/couch",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__lænestol-armchair",
+      "name": "lænestol/armchair",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__konsol-bord",
+      "name": "konsol bord",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__gulvtæppe-rug",
+      "name": "gulvtæppe/rug",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__sofabord-coffee-table",
+      "name": "sofabord/coffee table",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__puder-cushions",
+      "name": "puder/cushions",
+      "category": "Stue",
+      "expectedQty": 3,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__t.v.-bord-table",
+      "name": "T.V. bord/table",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__billeder-pictures",
+      "name": "billeder/pictures",
+      "category": "Stue",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__t.v.",
+      "name": "T.V.",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__spisebord-dining-table",
+      "name": "spisebord/dining table",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__spisebordsstole-dining-chairs",
+      "name": "spisebordsstole/dining chairs",
+      "category": "Stue",
+      "expectedQty": 4,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "stue__lampe(loft)-lamp-ceiling",
+      "name": "lampe(loft)/lamp ceiling",
+      "category": "Stue",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__madras-matress-2x90",
+      "name": "madras/matress 2x90",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__spejl-mirror",
+      "name": "spejl/mirror",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__topmadras-top-mattress-180cm",
+      "name": "topmadras/top mattress 180cm",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__senge-borde-bedside-table",
+      "name": "senge-borde/bedside table",
+      "category": "Soveværelse 1",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__lampe(loft)-lamp-ceiling",
+      "name": "lampe(loft)/lamp ceiling",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__dyner-duvet",
+      "name": "dyner/duvet",
+      "category": "Soveværelse 1",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__puder-pillows",
+      "name": "puder/pillows",
+      "category": "Soveværelse 1",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__lampe(væg)-lamp-wall",
+      "name": "lampe(væg)/lamp wall",
+      "category": "Soveværelse 1",
+      "expectedQty": 2,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__knagerække-coat-rack",
+      "name": "knagerække/coat rack",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__klædeskab-closet",
+      "name": "klædeskab/closet",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__bøjler-hangers",
+      "name": "bøjler/hangers",
+      "category": "Soveværelse 1",
+      "expectedQty": 20,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-1__billeder-pictures",
+      "name": "billeder/pictures",
+      "category": "Soveværelse 1",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__madras-matress-1x90",
+      "name": "madras/matress 1x90",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__spejl-mirror",
+      "name": "spejl/mirror",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__topmadras-top-mattress-90cm",
+      "name": "topmadras/top mattress 90cm",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__senge-borde-bedside-table",
+      "name": "senge-borde/bedside table",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__lampe(loft)-lamp-ceiling",
+      "name": "lampe(loft)/lamp ceiling",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__dyner-duvet",
+      "name": "dyner/duvet",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__lampe(bord)-lamp-table",
+      "name": "lampe(bord)/lamp table",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__puder-pillows",
+      "name": "puder/pillows",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__knagerække-coat-rack",
+      "name": "knagerække/coat rack",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__klædeskab-closet",
+      "name": "klædeskab/closet",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__bøjler-hangers",
+      "name": "bøjler/hangers",
+      "category": "Soveværelse 2",
+      "expectedQty": 10,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "soveværelse-2__billeder-pictures",
+      "name": "billeder/pictures",
+      "category": "Soveværelse 2",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "skabelon"
+    },
+    {
+      "id": "elektrisk__tv",
+      "name": "TV",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__refrigerator",
+      "name": "Refrigerator",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__microwave",
+      "name": "Microwave",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__coffee-maker",
+      "name": "Coffee Maker",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__hair-dryer",
+      "name": "Hair Dryer",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__iron",
+      "name": "Iron",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__kettle",
+      "name": "Kettle",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__toaster",
+      "name": "Toaster",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__lamp-(bedside)",
+      "name": "Lamp (Bedside)",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__lamp-(desk)",
+      "name": "Lamp (Desk)",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__air-conditioner-remote",
+      "name": "Air Conditioner Remote",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    },
+    {
+      "id": "elektrisk__phone-charger",
+      "name": "Phone Charger",
+      "category": "Elektrisk (devices)",
+      "expectedQty": 1,
+      "unit": "stk/pcs",
+      "source": "elektrisk"
+    }
+  ],
+  "sections": [
+    "Opgang 1",
+    "Opgang 2"
+  ],
+  "apartments": [
+    {
+      "number": "1166",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1167",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1168",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1174",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1175",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1176",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1182",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1183",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1184",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1190",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1191",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1192",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1198",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1199",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1200",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1206",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1207",
+      "section": "Opgang 1"
+    },
+    {
+      "number": "1169",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1170",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1171",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1177",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1178",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1179",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1185",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1186",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1187",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1193",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1194",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1195",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1201",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1202",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1203",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1208",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1209",
+      "section": "Opgang 2"
+    },
+    {
+      "number": "1210",
+      "section": "Opgang 2"
+    }
+  ]
+}
